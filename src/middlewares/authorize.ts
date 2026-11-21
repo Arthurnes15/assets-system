@@ -1,7 +1,5 @@
 import type { RequestHandler } from "express";
-import {
-  userHasPermission,
-} from "../services/authorization.service.js";
+import { userHasPermission } from "../services/auth/authorization.service.js";
 import { AppError } from "./errorHandler.js";
 import { requireUserId } from "./authenticate.js";
 import type { PermissionCode } from "../types/permissions/PermissionCode.js";
@@ -19,7 +17,10 @@ export function authorize(permissionCode: PermissionCode): RequestHandler {
 
     const allowed = await userHasPermission(userId, permissionCode);
     if (!allowed) {
-      throw new AppError(403, "Você não tem permissão para realizar esta operação");
+      throw new AppError(
+        403,
+        "Você não tem permissão para realizar esta operação",
+      );
     }
 
     next();

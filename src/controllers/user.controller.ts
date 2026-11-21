@@ -1,16 +1,14 @@
 import type { Request, Response } from "express";
 import { requireUserId } from "../middlewares/authenticate.js";
-import * as userService from "../services/user.service.js";
+import * as userService from "../services/user/user.service.js";
 import {
   createUserSchema,
-  idParamSchema,
-  paginationSchema,
-  setRolesSchema,
+  setUserDepartmentSchema,
   updateUserSchema,
-} from "./schemas.js";
-
-// A autorização (permissão por rota) já foi aplicada em routes/user.routes.ts.
-// Aqui só se interpreta a requisição e se chama o service.
+} from "../schemas/UserSchema.js";
+import { setRolesSchema } from "../schemas/RoleSchema.js";
+import { paginationSchema } from "../schemas/PaginationSchema.js";
+import { idParamSchema } from "../schemas/IdParamSchema.js";
 
 export async function list(req: Request, res: Response): Promise<void> {
   const { page, limit } = paginationSchema.parse(req.query);
@@ -47,5 +45,15 @@ export async function setRoles(req: Request, res: Response): Promise<void> {
   const { id } = idParamSchema.parse(req.params);
   const { roles } = setRolesSchema.parse(req.body);
   const user = await userService.setUserRoles(id, roles, requireUserId(req));
+  res.status(200).json({ user });
+}
+
+export async function setUserDepartment(
+  req: Request,
+  res: Response,
+): Promise<void> {
+  const { id } = idParamSchema.parse(req.params);
+  const { departmentId } = setUserDepartmentSchema.parse(req.body);
+  const user = await userService.setUserDepartment(id, departmentId);
   res.status(200).json({ user });
 }

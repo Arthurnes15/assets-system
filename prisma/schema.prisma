@@ -12,11 +12,14 @@ model User {
   username  String    @unique @db.VarChar
   email     String    @unique @db.VarChar
   password  String    @db.VarChar
+  departmentId Int?      @map("department_id")
   createdAt DateTime? @default(now()) @map("created_at") @db.Timestamp(6)
 
-  headedDepartment Department?
+   // Departamento ao qual o usuário pertence
+  department Department? @relation("DepartmentMembers", fields: [departmentId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  // Departamento que o usuário chefia
+  headedDepartment Department? @relation("DepartmentHead")
   assets           Asset[]
-  departments      UserDepartment[]
   roles            UserRole[]
 
   @@map("user")
@@ -24,27 +27,14 @@ model User {
 
 model Department {
   id     Int     @id @default(autoincrement())
-  name   String  @db.VarChar
-  userId Int?    @unique @map("user_id")
+  name   String  @db.VarChar @unique
+  userId Int?    @unique @map("user_id") // Chefe do departamento
 
-  // userId represents the department head
-  head    User?            @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  head    User? @relation("DepartmentHead", fields: [userId], references: [id], onDelete: SetNull, onUpdate: Cascade)
   assets  Asset[]
-  members UserDepartment[]
+  members User[] @relation("DepartmentMembers")
 
   @@map("department")
-}
-
-model UserDepartment {
-  id           Int @id @default(autoincrement())
-  departmentId Int @map("department_id")
-  userId       Int @map("user_id")
-
-  department Department @relation(fields: [departmentId], references: [id], onDelete: Cascade, onUpdate: Cascade)
-  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
-
-  @@unique([userId, departmentId])
-  @@map("user_department")
 }
 
 model Asset {

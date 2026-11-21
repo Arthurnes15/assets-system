@@ -3,7 +3,7 @@ import {
   AUTH_COOKIE_NAME,
   userExists,
   verifyAccessToken,
-} from "../services/auth.service.js";
+} from "../services/auth/auth.service.js";
 import { AppError } from "./errorHandler.js";
 
 declare global {

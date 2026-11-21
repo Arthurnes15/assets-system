@@ -18,4 +18,11 @@ router.delete("/:id", authorize("user:delete"), userController.remove);
 // Atribuição de papéis: permissão própria, separada do CRUD comum.
 router.put("/:id/roles", authorize("role:manage"), userController.setRoles);
 
+// Atribuição de departamento
+router.put(
+  "/:id",
+  authorize("department:update"),
+  userController.setUserDepartment,
+);
+
 export default router;

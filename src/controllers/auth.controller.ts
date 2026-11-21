@@ -1,7 +1,7 @@
 import type { CookieOptions, Request, Response } from "express";
 import { requireUserId } from "../middlewares/authenticate.js";
-import { loginSchema, registerSchema } from "./schemas.js";
-import * as authService from "../services/auth.service.js";
+import * as authService from "../services/auth/auth.service.js";
+import { loginSchema, registerSchema } from "../schemas/UserSchema.js";
 
 // A07: cookie do JWT.
 // - httpOnly: o JavaScript do navegador não lê o cookie (mitiga roubo por XSS)

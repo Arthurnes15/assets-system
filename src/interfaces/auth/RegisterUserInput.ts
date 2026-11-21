@@ -1,5 +1,5 @@
 // Cadastro público
-export interface RegisterInput {
+export interface RegisterUserInput {
   username: string;
   email: string;
   password: string;

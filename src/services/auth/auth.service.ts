@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
-import { prisma } from "../database/prisma.js";
-import { AppError } from "../middlewares/errorHandler.js";
+import { prisma } from "../../database/prisma.js";
+import { AppError } from "../../middlewares/errorHandler.js";
 import {
   getDummyHash,
   hashPassword,
@@ -10,9 +10,9 @@ import {
   DEFAULT_ROLE_NAME,
   handleWriteError,
   publicUserSelect,
-} from "./user.service.js";
-import type { RegisterInput } from "../interfaces/auth/RegisterInput.js";
-import type { LoginInput } from "../interfaces/auth/LoginInput.js";
+} from "../user/user.service.js";
+import type { RegisterUserInput } from "../../interfaces/auth/RegisterUserInput.js";
+import type { LoginInput } from "../../interfaces/auth/LoginInput.js";
 
 // ---------------------------------------------------------------------------
 // Configuração (A07: segredo só em variável de ambiente; falha ao iniciar se
@@ -94,7 +94,7 @@ export async function userExists(userId: number): Promise<boolean> {
   return user !== null;
 }
 
-export async function register(input: RegisterInput) {
+export async function register(input: RegisterUserInput) {
   // O hash é calculado fora da transação para não mantê-la aberta durante o Argon2.
   const passwordHash = await hashPassword(input.password);
 
@@ -184,6 +184,7 @@ export async function getProfile(userId: number) {
           },
         },
       },
+      department: { select: { name: true } },
     },
   });
   if (!user) {

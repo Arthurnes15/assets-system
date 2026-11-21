@@ -3,4 +3,5 @@ export interface CreateUserInput {
   email: string;
   password: string;
   roles?: string[] | undefined;
+  department?: string | undefined;
 }
